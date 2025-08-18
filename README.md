@@ -1,75 +1,267 @@
 
-## University management system
-
-University Management System fully responsive user interface and built to support 6 types of users login system for administrator, teacher, student, accountant, parents and librarian. Admin can control the entire system, teachers can manage student mark, attendace, report etc. Students able to check their marks. attendance, account history, parents able to look all students activities and accountant can manage student fee & account activities.
-Administrator able to generate PDF report with dompdf and able to print them straight from school management system. 
-
-### Install
-
-Clone repo:
-
-```
-git clone https://github.com/tortuvshin/university.git
-```
-
-Install composer
-
-[Composer download](https://getcomposer.org/download/)
+<p align="center">
+University Management and Accounting Software
+</p>
 
 
-```
-composer install
-```
+## Server Requirements
 
-Install Nodejs
+- PHP >= 8.2
+- OpenSSL PHP Extension
+- PDO PHP Extension
+- Mbstring PHP Extension
+- Tokenizer PHP Extension
+- XML PHP Extension
 
-[Nodejs download](https://nodejs.org/en/download/)
+## Testing
+
+- To run Feature and Unit Tests run following commands:
+
+    ```sh
+    $ docker exec -it app sh
+    // Inside container shell
+    :/# php artisan test
+    ```
+
+### Steps to install:
+1. Clone or download the repository.
+2. Create **purify** folder in `storage/app/` directory.
+3. Run `cp .env.example .env`.
+4. Run `docker-compose up -d`.
+5. Run `docker exec -it db sh`. Inside the shell, run:
+
+    ```sh
+    :/# mysql -u root -p
+    ```
+
+    Mysql **Root password**: `your_mysql_root_password` in the `docker-compose.yml` file. Then run following commands:
+
+    ```sql
+    mysql> SHOW DATABASES;
+    mysql> GRANT ALL ON univeristy.* TO 'university'@'%' IDENTIFIED BY 'secret';
+    mysql> FLUSH PRIVILEGES;
+    mysql> EXIT;
+    ```
+6. Finally, exit the container by running `exit` in the container shell.
+7. Run `docker exec -it app sh`. Inside the shell, run following commands:
+
+    ```sh
+    :/# composer install
+    :/# php artisan key:generate
+    :/# php artisan config:cache
+    :/# php artisan migrate:fresh --seed
+    ```
+
+    Then exit from the container.
+8. Visit **http://localhost:8080**. Admin login credentials:
+
+    - Email: admin@ut.com
+    - Password: password
+
+## Steps to follow:
+Please carefully follow the steps to setup the university.
+
+**Role: Admin**
+
+**University Dashboard**
+<h1 align="center"><img src="public/docs/imgs/ut/desktop.png"></h1>
+<h1 align="center"><img src="public/docs/imgs/ut/desktop1.png"></h1>
+
+# Academic
+
+### 1. Create a University Session:
+After logging in for the first time, you will see following message at the top nav bar.
+
+<h1 align="center"><img src="public/docs/imgs/ut/no-session.png"></h1>
+
+To create a new session, go to **Academic Settings** page.
+
+#### Academic Settings page:
+<h1 align="center"><img src="public/docs/imgs/ut/accademicpage.png"></h1>
+
+Successful creation of session using following form will display success message:
+
+<h1 align="center"><img src="public/docs/imgs/ut/academic.png"></h1>
+<h1 align="center"><img src="public/docs/imgs/ut/academic s.png"></h1>
+
+## set session
+
+<h1 align="center"><img src="public/docs/imgs/ut/set session.png"></h1>
+
+### 2. Create a Semester
+Now create a semester. A semester duration usually is 3 - 6 months.
 
 
-Install Dompdf
+### 3. Create classes
+Now create classes. Give common names such as: **Class 1** or **Class 11 (Science)**.
 
-```
-cd mvc/libraries/dompdf
-```
+### 4. Create sections
+Now create sections for each classes. Give section's name (e.g.: Section A, Section B), room number and assign them to respective class.
 
-```
-composer install/update
-```
- 
-Install Gulp:
 
-```
-npm install --global gulp
-```
-NPM dependencies:
+### 5. Create Courses
+Now create courses and assign them to respective semester and class.
 
-```
-npm install 
-```
 
-Less compile  
+### 6. Set attendance type
+Attendance can be maintained in two ways: 1. By section, 2. By course. Stick to one type for a semester. Default: **By section**.
 
-```
-gulp less
-```
-Javascript minify 
 
-```
-gulp js
-```
+### 7. Add teachers
+Now add teachers.
 
-## Authors
+<h1 align="center"><img src="public/docs/imgs/ut/create teacher.png"></h1>
+<h1 align="center"><img src="public/docs/imgs/ut/create teacher1.png"></h1>
 
-[![Turtuvshin Byambaa](https://avatars2.githubusercontent.com/u/9257227?s=80)](https://github.com/tortuvshin) | [![Enkhbayar Doljinsuren](https://avatars0.githubusercontent.com/u/12738721?s=80&v=4)](https://github.com/doljko) 
----|---
-[Turtuvshin](https://github.com/tortuvshin) | [Doljinsuren](https://github.com/doljko) 
+### 8. Assign teacher
+Now assign teachers to semester, class, section, and course.
 
-## Contributors
 
-You may contribute in several ways like creating new features, fixing bugs, improving documentation and examples
-or translating any document here to your language. [Find more information in CONTRIBUTING.md](CONTRIBUTING.md).
-<a href="https://github.com/techstar-cloud/techstar-ecommerce/graphs/contributors">Contributors</a>
+### 9. Add students
+Now add students and assign them to class, and section.
 
-## License
+<h1 align="center"><img src="public/docs/imgs/ut//create student.png"></h1>
 
-Techstar ecommerce is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 10. View added teachers and students
+Now browse to **View Teachers** and **View Students** pages.
+
+
+### 11. View student and teacher profile
+Now browse to **Profile** from student and teacher list.
+
+
+### 12. View and Edit Classes and Sections
+Now go to **Classes**. Here you can view all classes and their respective sections, syllabi, and courses. Classes, sections, and courses can be edited from here.
+
+
+### 13. Create Grading Systems
+Now create grading system for each class and a semester.
+
+
+### 14. View Grading Systems
+Now browse to created Grading Systems.
+
+
+### 15. Add and view Grading System Rules
+Now add rules to the grading system and browse them.
+
+### 16. Add Notices
+Admin can add notice. Right now, notices can be written using a rich text editor.
+
+
+### 17. Create Events
+Events can be created inside a calendar. Click and drag on a date or time period to prompt the input box. An already created event can be **deleted** by clicking on the event.
+
+
+### 18. Create and view Routines
+Routines can be created for each class and section.
+
+### 19. Add Syllabi
+Syllabus for each class and course can be added. Admin can view them from **Classes** page. Syllabus can be downloaded.
+
+
+
+### 20. Browse by Sessions
+You can browse previous sessions like a snapshot. This mode is **Read only**. Nobody should be able to change the previous sessions' data.
+
+
+### 21. Allow Teachers to submit Final Marks
+Submitting final marks of a semester should be controlled. By enabling this feature, it is possible to open a Mark Submission Window for a short time period. **Default: Disallowed**.
+
+
+### 22. Promote students
+Students can only be promoted to a new class and section when a new Session along with its classes and sections are created.
+
+
+**Role: Teacher**
+
+**Teacher's dashboard**
+
+
+### 1. View assigned courses
+Teachers can manage their assigned courses from this page. From this page, teacher can do following:
+
+- Take and view attendance
+- View Syllabus
+- Create and view Assignment
+- Give Marks
+- Message Students (Available in v1.X. Will be added in v2.X as well).
+
+
+### 2. Take attendance
+Teacher can take attendance for a section or a course (attendance type set by Admin).
+
+
+### 3. View attendance
+Teacher can view attendance.
+
+
+### 4. View syllabus
+Teacher can view and download syllabus.
+
+
+### 5. Create assignment
+Teacher can create assignment for an assigned course by uploading files.
+
+
+### 6. View assignments
+Teacher can view and download created assignments.
+
+
+### 7. Create Exams
+Before giving marks, teacher needs to create exams and set their rules. Don't have to create all the exams at a time. (Admin can also create exams on behalf of teachers).
+
+
+### 8. View created exams
+Teacher can view their created exams.
+
+
+### 9. Add, edit and view exam rules
+Teacher can add, edit, and view exam rules.
+
+
+### 10. Give marks
+Teacher can give marks after creating exams. Clicking on the exam names will lead to associated exam rules.
+
+
+### 11. Submit Final Marks
+When the Grade submission window is open, teacher can submit final marks. Calculated marks will be generated based on all exams' marks. Final marks should be in **between** the marks set in the grade rules.
+
+
+If final marks is submitted, a message will be shown in place of submit button in **Give Marks** page.
+
+
+### 12. View Final Results
+Teachers can view final results and calculated grades for a semester, class, section, and course based on their created grade rules.
+
+
+**Role: Student**
+
+**Student dashboard**
+
+
+### 1. View attendance
+A student can view his/her attendance.
+
+### 2. View courses
+A student can view his/her courses that are assigned in his/her class. From here, a student can do following:
+
+- View Marks
+- View Syllabus
+- View Assignments
+
+
+### 3. View Marks
+A student can view marks, final results and grade for a course.
+
+
+### 4. View and download Syllabus
+Students can view and download syllabi of their courses just like their teachers.
+
+### 5. View and download assignments
+Students can view and download assignments of their courses just like their teachers.
+
+### 6. View routine
+Students can view their class and section routine just like their admin/teachers.
+
+
