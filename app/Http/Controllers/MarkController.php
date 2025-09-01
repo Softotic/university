@@ -115,55 +115,62 @@ class MarkController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function create(Request $request)
-    {
-        $class_id = $request->query('class_id');
-        $section_id = $request->query('section_id');
-        $course_id = $request->query('course_id');
-        $semester_id = $request->query('semester_id', 0);
-        
-        try{
+{
+    $class_id    = $request->query('class_id');
+    $section_id  = $request->query('section_id');
+    $course_id   = $request->query('course_id');
+    $semester_id = $request->query('semester_id', 0);
 
-            $current_school_session_id = $this->getSchoolCurrentSession();
-            $this->checkIfLoggedInUserIsAssignedTeacher($request, $current_school_session_id);
+    try {
+        $current_school_session_id = $this->getSchoolCurrentSession();
+        $this->checkIfLoggedInUserIsAssignedTeacher($request, $current_school_session_id);
 
-            $academic_setting = $this->academicSettingRepository->getAcademicSetting();
+        $academic_setting = $this->academicSettingRepository->getAcademicSetting();
 
-            $examRepository = new ExamRepository();
+        // ✅ Fetch only exams of class + course + semester + session
+        $exams = \App\Models\Exam::where('class_id', $class_id)
+            ->where('course_id', $course_id)
+            ->where('semester_id', $semester_id)
+            ->where('session_id', $current_school_session_id)
+            ->get();
 
-            $exams = $examRepository->getAll($current_school_session_id, $semester_id, $class_id);
+        $markRepository = new MarkRepository();
+        $studentsWithMarks = $markRepository->getAll(
+            $current_school_session_id,
+            $semester_id,
+            $class_id,
+            $section_id,
+            $course_id
+        )->groupBy('student_id');
 
-            $markRepository = new MarkRepository();
-            $studentsWithMarks = $markRepository->getAll($current_school_session_id, $semester_id, $class_id, $section_id, $course_id);
-            $studentsWithMarks = $studentsWithMarks->groupBy('student_id');
+        $sectionStudents = $this->userRepository->getAllStudents($current_school_session_id, $class_id, $section_id);
 
-            $sectionStudents = $this->userRepository->getAllStudents($current_school_session_id, $class_id, $section_id);
+        $final_marks_submitted = $markRepository->getFinalMarksCount(
+            $current_school_session_id,
+            $semester_id,
+            $class_id,
+            $section_id,
+            $course_id
+        ) > 0;
 
-            $final_marks_submitted = false;
-            
-            $final_marks_submit_count = $markRepository->getFinalMarksCount($current_school_session_id, $semester_id, $class_id, $section_id, $course_id);
+        $data = [
+            'academic_setting'          => $academic_setting,
+            'exams'                     => $exams,
+            'students_with_marks'       => $studentsWithMarks,
+            'class_id'                  => $class_id,
+            'section_id'                => $section_id,
+            'course_id'                 => $course_id,
+            'semester_id'               => $semester_id,
+            'final_marks_submitted'     => $final_marks_submitted,
+            'sectionStudents'           => $sectionStudents,
+            'current_school_session_id' => $current_school_session_id,
+        ];
 
-            if($final_marks_submit_count > 0) {
-                $final_marks_submitted = true;
-            }
-
-            $data = [
-                'academic_setting'          => $academic_setting,
-                'exams'                     => $exams,
-                'students_with_marks'       => $studentsWithMarks,
-                'class_id'                  => $class_id,
-                'section_id'                => $section_id,
-                'course_id'                 => $course_id,
-                'semester_id'               => $semester_id,
-                'final_marks_submitted'     => $final_marks_submitted,
-                'sectionStudents'           => $sectionStudents,
-                'current_school_session_id' => $current_school_session_id,
-            ];
-
-            return view('marks.create', $data);
-        } catch (\Exception $e) {
-            return back()->withError($e->getMessage());
-        }
+        return view('marks.create', $data);
+    } catch (\Exception $e) {
+        return back()->withError($e->getMessage());
     }
+}
 
     /**
      * Show the form for creating a new resource.
@@ -209,30 +216,34 @@ class MarkController extends Controller
     {
         $current_school_session_id = $this->getSchoolCurrentSession();
         $this->checkIfLoggedInUserIsAssignedTeacher($request, $current_school_session_id);
-        $rows = [];
-        foreach($request->student_mark as $id => $stm) {
-            foreach($stm as $exam => $mark){
-                $row = [];
-                $row['class_id'] = $request->class_id;
-                $row['student_id'] = $id;
-                $row['marks'] = $mark;
-                $row['section_id'] = $request->section_id;
-                $row['course_id'] = $request->course_id;
-                $row['session_id'] = $request->session_id;
-                $row['exam_id'] = $exam;
 
-                $rows[] = $row;
-            }
-        }
         try {
-            $markRepository = new MarkRepository();
-            $markRepository->create($rows);
+            foreach ($request->student_mark as $student_id => $exams) {
+                foreach ($exams as $exam_id => $marks) {
+                    if ($marks !== null && $marks !== '') {
+                        \App\Models\Mark::updateOrCreate(
+                            [
+                                'student_id' => $student_id,
+                                'exam_id'    => $exam_id,
+                                'course_id'  => $request->course_id,
+                                'class_id'   => $request->class_id,
+                                'section_id' => $request->section_id,
+                                'session_id' => $request->session_id,
+                            ],
+                            [
+                                'marks' => $marks,
+                            ]
+                        );
+                    }
+                }
+            }
 
-            return back()->with('status', 'Saving marks was successful!');
+            return back()->with('status', 'Marks saved successfully!');
         } catch (\Exception $e) {
             return back()->withError($e->getMessage());
         }
     }
+
 
     /**
      * Store a newly created resource in storage.

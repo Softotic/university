@@ -6,7 +6,7 @@ University Management and Accounting Software
 
 ## Server Requirements
 
-- PHP >= 8.2
+- PHP >= 7.4
 - OpenSSL PHP Extension
 - PDO PHP Extension
 - Mbstring PHP Extension
@@ -64,36 +64,42 @@ Please carefully follow the steps to setup the university.
 **Role: Admin**
 
 **University Dashboard**
-<h1 align="center"><img src="public/docs/imgs/ut/desktop.png"></h1>
-<h1 align="center"><img src="public/docs/imgs/ut/desktop1.png"></h1>
+<h1 align="center"><img src="public/images/desktop.png"></h1>
+<h1 align="center"><img src="public/images/desktop1.png"></h1>
+<h1 align="center"><img src="public/images/desktop2.png"></h1>
+<h1 align="center"><img src="public/images/no session.png"></h1>
 
 # Academic
 
 ### 1. Create a University Session:
 After logging in for the first time, you will see following message at the top nav bar.
 
-<h1 align="center"><img src="public/docs/imgs/ut/no-session.png"></h1>
+<h1 align="center"><img src="public/images/no-session.png"></h1>
 
 To create a new session, go to **Academic Settings** page.
 
 #### Academic Settings page:
-<h1 align="center"><img src="public/docs/imgs/ut/accademicpage.png"></h1>
+<h1 align="center"><img src="public/images/academic.png"></h1>
 
 Successful creation of session using following form will display success message:
 
-<h1 align="center"><img src="public/docs/imgs/ut/academic.png"></h1>
-<h1 align="center"><img src="public/docs/imgs/ut/academic s.png"></h1>
+<h1 align="center"><img src="public/images/session_created_successful.png"></h1>
+<h1 align="center"><img src="public/images/c_session.png"></h1>
 
 ## set session
 
-<h1 align="center"><img src="public/docs/imgs/ut/set session.png"></h1>
+<h1 align="center"><img src="public/images/set.png"></h1>
 
 ### 2. Create a Semester
-Now create a semester. A semester duration usually is 3 - 6 months.
+Now create a semester. A semester duration usually is 4 - 6 months.
+<h1 align="center"><img src="public/images/Screenshot 2025-08-21 231010.png"></h1>
 
+<h1 align="center"><img src="public/images/semester.png"></h1>
 
 ### 3. Create classes
-Now create classes. Give common names such as: **Class 1** or **Class 11 (Science)**.
+Now create classes. Give common names such as: **20SW** or **19ES** or **21BSCS**.
+<h1 align="center"><img src="public/images/class.png"></h1>
+<h1 align="center"><img src="public/images/class_s.png"></h1>
 
 ### 4. Create sections
 Now create sections for each classes. Give section's name (e.g.: Section A, Section B), room number and assign them to respective class.

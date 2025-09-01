@@ -1,7 +1,9 @@
 @extends('layouts.app')
-
+@push('styles')
+<link rel="stylesheet" href="{{ asset('nav/css/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('nav/css/style.css') }}">
+@endpush
 @section('content')
-<div class="container">
     <div class="row justify-content-start">
         <div class="col-xs-11 col-sm-11 col-md-11 col-lg-10 col-xl-10 col-xxl-10">
             <div class="row pt-2">
@@ -131,5 +133,5 @@
             </div>
         </div>
     </div>
-</div>
+
 @endsection

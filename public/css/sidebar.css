@@ -1,0 +1,312 @@
+/* Import Google font - Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}   
+
+/* Root Variables */
+:root {
+  --nav-bg: #1e293b !important;
+  --sidebar-bg: #334155;
+  --white-color: #fff;
+
+}
+
+/* Body */
+body {
+  background-color: #e7f2fd;
+  transition: all 0.5s ease;
+}
+body.dark {
+  background-color: #333;
+  --white-color: #333;
+  --blue-color: #fff;
+  --grey-color: #f2f2f2;
+  --grey-color-light: #aaa;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--nav-bg) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  z-index: 1000;
+}
+.logo_item {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+}
+.navbar img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+.search_bar {
+  height: 47px;
+  max-width: 430px;
+  width: 100%;
+}
+.search_bar input {
+  height: 100%;
+  width: 100%;
+  border-radius: 35px;
+  font-size: 18px;
+  outline: none;
+  background-color: transparent;
+  color: #fff !important;
+  border: 1px solid #fff;
+  padding: 0 20px;
+}
+.navbar_content {
+  display: flex;
+  align-items: center;
+  column-gap: 25px;
+}
+.navbar_content i {
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--grey-color);
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  color: #ffffff;
+  width: 260px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  padding: 80px 20px;
+  z-index: 100;
+  overflow-y: scroll;
+  transition: all 0.5s ease;
+}
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+.sidebar.close {
+  padding: 60px 0;
+  width: 80px;
+}
+.menu_content {
+  position: relative;
+}
+.menu_title {
+  margin: 15px 0;
+  padding: 0 20px;
+  font-size: 18px;
+}
+.sidebar.close .menu_title {
+  padding: 6px 30px;
+}
+.menu_title::before {
+  color: var(--grey-color);
+  white-space: nowrap;
+}
+.menu_dahsboard::before { content: "Dashboard"; }
+.menu_editor::before { content: "Editor"; }
+.menu_setting::before { content: "Setting"; }
+.sidebar.close .menu_title::before {
+  content: "";
+  position: absolute;
+  padding-top: 10px;
+  height: 2px;
+  width: 18px;
+  border-radius: 12px;
+  background: var(--grey-color-light);
+}
+.menu_items {
+  padding: 0;
+  list-style: none;
+}
+.navlink_icon {
+  position: relative;
+  font-size: 22px;
+  min-width: 50px;
+  line-height: 40px;
+  display: inline-block;
+  text-align: center;
+  border-radius: 6px;
+}
+.navlink_icon:hover {
+  background: var(--blue-color);
+}
+.sidebar .nav_link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--grey-color);
+  white-space: nowrap;
+}
+.sidebar.close .navlink {
+  display: none;
+}
+.nav_link:hover {
+  color: var(--white-color);
+  background: var(--blue-color);
+}
+.sidebar .menu_items .item.active > .nav_link {
+  background-color: #444e6a;
+  color: white;
+  border-radius: 8px;
+}
+.sidebar .menu_items .item.active .navlink_icon i,
+.sidebar .menu_items .item.active .navlink {
+  color: white !important;
+}
+.submenu_item { cursor: pointer; }
+.submenu { display: none; }
+.submenu_item .arrow-left {
+  position: absolute;
+  right: 10px;
+  display: inline-block;
+}
+.show_submenu ~ .submenu { display: block; }
+.show_submenu .arrow-left { transform: rotate(90deg); }
+.submenu .sublink { padding: 15px 15px 15px 52px; }
+
+/* Sidebar bottom content */
+.bottom_content {
+  position: fixed;
+  bottom: 60px;
+  left: 0;
+  width: 260px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+.bottom {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 18px 0;
+  text-align: center;
+  width: 100%;
+  color: var(--grey-color);
+  border-top: 1px solid var(--grey-color-light);
+  background-color: var(--sidebar-bg);
+}
+.bottom i { font-size: 20px; }
+.bottom span { font-size: 18px; }
+.sidebar.close .bottom_content {
+  width: 50px;
+  left: 15px;
+}
+.sidebar.close .bottom span { display: none; }
+.sidebar.hoverable .collapse_sidebar { display: none; }
+
+/* Responsive Sidebar */
+#sidebarOpen {
+  display: none;
+}
+@media screen and (max-width: 768px) {
+  #sidebarOpen {
+    font-size: 25px;
+    display: block;
+    margin-right: 10px;
+    cursor: pointer;
+    color: var(--grey-color);
+  }
+  .sidebar {
+    width: 260px;
+    left: -100%;
+    top: 0;
+    height: 100%;
+    position: fixed;
+    z-index: 2000;
+    transition: left 0.3s ease;
+  }
+  .sidebar.show { left: 0; }
+  .sidebar.close { left: -100%; }
+  .sidebar.close .bottom_content { left: -100%; }
+  .search_bar { display: none; }
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1500;
+  }
+  .overlay.active { display: block; }
+}
+
+/* Main Content */
+.main_content {
+  margin-left: 260px;
+  padding: 100px 30px;
+  transition: margin-left 0.5s ease;
+}
+.sidebar.close ~ .main_content {
+  margin-left: 80px;
+}
+@media screen and (max-width: 768px) {
+  .main_content {
+    margin-left: 0 !important;
+    padding: 80px 15px;
+  }
+  .sidebar.close ~ .main_content {
+    margin-left: 0 !important;
+  }
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+  border: none;
+  border-radius: 20px;
+  color: #fff;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+  padding: 2rem;
+}
+.dashboard-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.dashboard-card h4 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+}
+.dashboard-card small {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+.student {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+}
+.teacher {
+  background: linear-gradient(135deg, #28a745, #7ed957);
+}
+.classes {
+  background: linear-gradient(135deg, #ffc107, #ff7b00);
+  color: #222;
+}

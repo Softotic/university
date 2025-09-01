@@ -1,12 +1,14 @@
 @extends('layouts.app')
-
+@push('styles')
+<link rel="stylesheet" href="{{ asset('nav/css/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('nav/css/style.css') }}">
+@endpush
 @section('content')
-<div class="container">
     <div class="row justify-content-start">
         <div class="col-xs-11 col-sm-11 col-md-11 col-lg-10 col-xl-10 col-xxl-10">
             <div class="row pt-2">
                 <div class="col ps-4">
-                    <h1 class="display-6 mb-3"><i class="bi bi-journal-medical"></i> Edit Course</h1>
+                    <h1 class="fw-bold display-6 text-center text-primary mb-0"><i class="bi bi-journal-medical"></i> Edit Course</h1>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
@@ -40,5 +42,5 @@
             </div>
         </div>
     </div>
-</div>
+
 @endsection

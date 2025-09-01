@@ -1,96 +1,89 @@
 @extends('layouts.app')
-
+@push('styles')
+<link rel="stylesheet" href="{{ asset('nav/css/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('nav/css/style.css') }}">
+@endpush
 @section('content')
-<style>
-/* .table th:first-child,
-.table td:first-child {
-  position: relative;
-  background-color: #f8f9fa;
-} */
-</style>
-<div class="container">
-    <div class="row justify-content-start">
-        <div class="col-xs-11 col-sm-11 col-md-11 col-lg-10 col-xl-10 col-xxl-10">
-            <div class="row pt-2">
-                <div class="col ps-4">
-                    <h1 class="display-6 mb-3">
-                        <i class="bi bi-person-lines-fill"></i> Teacher
-                    </h1>
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                          <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
-                          <li class="breadcrumb-item"><a href="{{route('teacher.list.show')}}">Teacher List</a></li>
-                          <li class="breadcrumb-item active" aria-current="page">Profile</li>
-                        </ol>
-                    </nav>
-                    <div class="mb-4">
-                        <div class="row">
-                            <div class="col-sm-4 col-md-3">
-                                <div class="card bg-light">
-                                    <div class="px-5 pt-2">
-                                        @if (isset($teacher->photo))
-                                            <img src="{{asset('/storage'.$teacher->photo)}}" class="rounded-3 card-img-top" alt="Profile photo">
-                                        @else
-                                            <img src="{{asset('imgs/profile.png')}}" class="rounded-3 card-img-top" alt="Profile photo">
-                                        @endif
-                                    </div>
-                                    <div class="card-body">
-                                        <h5 class="card-title">{{$teacher->first_name}} {{$teacher->last_name}}</h5>
-                                    </div>
-                                    <ul class="list-group list-group-flush">
-                                        <li class="list-group-item">Gender: {{$teacher->gender}}</li>
-                                        <li class="list-group-item">Phone: {{$teacher->phone}}</li>
-                                    </ul>
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            {{-- Page Header --}}
+            <h1 class="fw-bold display-6 text-primary mb-0 text-center">
+                    <i class="bi bi-person-lines-fill me-2"></i> Teacher Profile
+                </h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('teacher.list.show') }}">Teacher List</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Profile</li>
+                </ol>
+            </nav>
+
+            <div class="row g-4">
+                {{-- Photo Column --}}
+                <div class="col-md-3 text-center">
+                    <div class="card shadow-sm border-0 rounded-3 mb-4">
+                        <div class="p-3">
+                            <img src="{{ isset($teacher->photo) ? asset('/storage'.$teacher->photo) : asset('imgs/profile.png') }}"
+                                 class="rounded-3 img-fluid mb-3"
+                                 style="max-height: 180px;"
+                                 alt="Profile photo">
+                        </div>
+                        <div class="card-body">
+                            <h4 class="fw-bold mb-1">{{ $teacher->first_name }} {{ $teacher->last_name }}</h4>
+                            <div class="d-flex flex-column align-items-center text-center gap-3 mt-3">
+                                {{-- Gender --}}
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-gender-ambiguous me-2"></i>
+                                    <span>{{ $teacher->gender }}</span>
                                 </div>
-                            </div>
-                            <div class="col-sm-8 col-md-9">
-                                <div class="p-3 mb-3 border rounded bg-white">
-                                    <h6>Teacher Information</h6>
-                                    <table class="table table-responsive mt-3">
-                                        <tbody>
-                                            <tr>
-                                                <th scope="row">First Name:</th>
-                                                <td>{{$teacher->first_name}}</td>
-                                                <th>Last Name:</th>
-                                                <td>{{$teacher->last_name}}</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">Email:</th>
-                                                <td>{{$teacher->email}}</td>
-                                                <th scope="row">Nationality:</th>
-                                                <td>{{$teacher->nationality}}</td>
-                                            </tr>
-                                            <tr>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">Address:</th>
-                                                <td>{{$teacher->address}}</td>
-                                                <th>Address2:</th>
-                                                <td>{{$teacher->address2}}</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">City:</th>
-                                                <td>{{$teacher->city}}</td>
-                                                <th>Zip:</th>
-                                                <td>{{$teacher->zip}}</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">Phone:</th>
-                                                <td>{{$teacher->phone}}</td>
-                                                <th>Gender:</th>
-                                                <td>{{$teacher->gender}}</td>
-                                            </tr>
-                                            <tr>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+
+                                {{-- Phone --}}
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-telephone me-2"></i>
+                                    <span>{{ $teacher->phone }}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+
+                {{-- Data Column --}}
+                <div class="col-md-9">
+                    {{-- Teacher Information --}}
+                    <div class="card shadow-sm border-0 rounded-3 mb-4">
+                        <div class="card-header bg-light fw-bold">
+                            <i class="bi bi-person-fill me-2"></i> Teacher Information
+                        </div>
+                        <div class="card-body row g-3">
+                            <div class="col-md-6"><strong>First Name:</strong> {{ $teacher->first_name }}</div>
+                            <div class="col-md-6"><strong>Last Name:</strong> {{ $teacher->last_name }}</div>
+                            <div class="col-md-6"><strong>Email:</strong> {{ $teacher->email }}</div>
+                            <div class="col-md-6"><strong>Nationality:</strong> {{ $teacher->nationality }}</div>
+                            <div class="col-md-6"><strong>Address:</strong> {{ $teacher->address }}</div>
+                            <div class="col-md-6"><strong>Address 2:</strong> {{ $teacher->address2 }}</div>
+                            <div class="col-md-6"><strong>City:</strong> {{ $teacher->city }}</div>
+                            <div class="col-md-6"><strong>Zip:</strong> {{ $teacher->zip }}</div>
+                            <div class="col-md-6"><strong>Phone:</strong> {{ $teacher->phone }}</div>
+                            <div class="col-md-6"><strong>Gender:</strong> {{ $teacher->gender }}</div>
+                        </div>
+                    </div>
+
+                    {{-- Professional Information --}}
+                    @if(isset($teacher->designation) || isset($teacher->joining_date))
+                    <div class="card shadow-sm border-0 rounded-3 mb-4">
+                        <div class="card-header bg-light fw-bold">
+                            <i class="bi bi-mortarboard-fill me-2"></i> Professional Information
+                        </div>
+                        <div class="card-body row g-3">
+                            <div class="col-md-6"><strong>Designation:</strong> {{ $teacher->designation ?? 'N/A' }}</div>
+                            <div class="col-md-6"><strong>Joining Date:</strong> {{ $teacher->joining_date ?? 'N/A' }}</div>
+                        </div>
+                    </div>
+                    @endif
+
+                </div> {{-- End Data Column --}}
+            </div> {{-- End Row --}}
         </div>
     </div>
-</div>
+
 @endsection

@@ -23,7 +23,7 @@ class PromotionController extends Controller
 
     /**
     * Create a new Controller instance
-    * 
+    *
     * @param SchoolSessionInterface $schoolSessionRepository
     * @return void
     */
@@ -41,7 +41,7 @@ class PromotionController extends Controller
     /**
      * Display a listing of the resource.
      * @param  \Illuminate\Http\Request  $request
-     * 
+     *
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
@@ -78,7 +78,7 @@ class PromotionController extends Controller
     /**
      * Show the form for creating a new resource.
      * @param  \Illuminate\Http\Request  $request
-     * 
+     *
      * @return \Illuminate\Http\Response
      */
     public function create(Request $request)
@@ -87,9 +87,8 @@ class PromotionController extends Controller
         $section_id = $request->query('previous_section_id');
         $session_id = $request->query('previousSessionId');
 
-        try{
-
-            if($class_id == null || $section_id == null ||$session_id == null) {
+        try {
+            if(!$class_id || !$section_id || !$session_id) {
                 return abort(404);
             }
 
@@ -100,13 +99,14 @@ class PromotionController extends Controller
 
             $latest_school_session = $this->schoolSessionRepository->getLatestSession();
 
-            $school_classes = $this->schoolClassRepository->getAllBySession($latest_school_session->id);
+            // ✅ load semesters instead of classes
+            $semesters = \App\Models\Semester::all();
 
             $data = [
-                'students'      => $students,
-                'schoolClass'   => $schoolClass,
-                'section'       => $section,
-                'school_classes'=> $school_classes,
+                'students'    => $students,
+                'schoolClass' => $schoolClass,
+                'section'     => $section,
+                'semesters'   => $semesters,
             ];
 
             return view('promotions.promote', $data);
@@ -115,6 +115,7 @@ class PromotionController extends Controller
         }
     }
 
+
     /**
      * Store a newly created resource in storage.
      *
@@ -122,33 +123,36 @@ class PromotionController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
-        $id_card_numbers = $request->id_card_number;
-        $latest_school_session = $this->schoolSessionRepository->getLatestSession();
+{
+    $id_card_numbers = $request->id_card_number;
+    $latest_school_session = $this->schoolSessionRepository->getLatestSession();
 
-        $rows = [];
-        $i = 0;
-        foreach($id_card_numbers as $student_id => $id_card_number) {
-            $row = [
-                'student_id'    => $student_id,
-                'id_card_number'=> $id_card_number,
-                'class_id'      => $request->class_id[$i],
-                'section_id'    => $request->section_id[$i],
-                'session_id'    => $latest_school_session->id,
-            ];
-            array_push($rows, $row);
-            $i++;
-        }
-
-        try {
-            $promotionRepository = new PromotionRepository();
-            $promotionRepository->massPromotion($rows);
-
-            return back()->with('status', 'Promoting students was successful!');
-        } catch (\Exception $e) {
-            return back()->withError($e->getMessage());
-        }
+    $rows = [];
+    $i = 0;
+    foreach($id_card_numbers as $student_id => $id_card_number) {
+        $row = [
+            'student_id'     => $student_id,
+            'id_card_number' => $id_card_number,
+            'class_id'       => $request->class_id,  // ✅ same class
+            'section_id'     => $request->section_id, // ✅ same section
+            'semester_id'    => $request->semester_id[$i], // ✅ promoted semester
+            'session_id'     => $latest_school_session->id, // ✅ same session
+        ];
+        $rows[] = $row;
+        $i++;
     }
+
+    try {
+        $promotionRepository = new PromotionRepository();
+        $promotionRepository->massPromotion($rows);
+
+        return back()->with('status', 'Students promoted to next semester successfully!');
+    } catch (\Exception $e) {
+        return back()->withError($e->getMessage());
+    }
+}
+
+
 
     /**
      * Display the specified resource.

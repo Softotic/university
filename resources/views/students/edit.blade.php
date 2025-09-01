@@ -1,139 +1,163 @@
 @extends('layouts.app')
-
+@push('styles')
+<link rel="stylesheet" href="{{ asset('nav/css/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('nav/css/style.css') }}">
+@endpush
 @section('content')
-<div class="container">
-    <div class="row justify-content-start">
-        <div class="col-xs-11 col-sm-11 col-md-11 col-lg-10 col-xl-10 col-xxl-10">
-            <div class="row pt-2">
-                <div class="col ps-4">
-                    <h1 class="display-6 mb-3">
-                        <i class="bi bi-person-lines-fill"></i> Edit Student
-                    </h1>
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
-                            <li class="breadcrumb-item"><a href="{{url()->previous()}}">Student List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Student</li>
-                        </ol>
-                    </nav>
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="row pt-2">
+                    <div class="col">
+                        <h1 class="fw-bold display-6 text-primary mb-0 text-center">
+                            <i class="bi bi-person-lines-fill me-2"></i> Edit Student
+                        </h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
+                                <li class="breadcrumb-item"><a href="{{url()->previous()}}">Student List</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Edit Student</li>
+                            </ol>
+                        </nav>
 
-                    @include('session-messages')
-                    <div class="mb-4">
-                        <form class="row g-3" action="{{route('school.student.update')}}" method="POST">
+                        @include('session-messages')
+
+                        <form action="{{route('school.student.update')}}" method="POST" class="needs-validation" novalidate>
                             @csrf
                             <input type="hidden" name="student_id" value="{{$student->id}}">
-                            <div class="row g-3">
-                                <div class="col-3">
-                                    <label for="inputFirstName" class="form-label">First Name<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputFirstName" name="first_name" placeholder="First Name" required value="{{$student->first_name}}">
+
+                            {{-- Student Information --}}
+                            <div class="card shadow-sm border-0 rounded-3 mb-4">
+                                <div class="card-header bg-light fw-bold">
+                                    <i class="bi bi-person-fill me-2"></i> Student Information
                                 </div>
-                                <div class="col-3">
-                                    <label for="inputLastName" class="form-label">Last Name<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputLastName" name="last_name" placeholder="Last Name" required value="{{$student->last_name}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputEmail4" class="form-label">Email<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="email" class="form-control" id="inputEmail4" name="email" required value="{{$student->email}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputBirthday" class="form-label">Birthday<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="date" class="form-control" id="inputBirthday" name="birthday" placeholder="Birthday" required value="{{$student->birthday}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputAddress" class="form-label">Address<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputAddress" name="address" placeholder="634 Main St" required value="{{$student->address}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputAddress2" class="form-label">Address 2</label>
-                                    <input type="text" class="form-control" id="inputAddress2" name="address2" placeholder="Apartment, studio, or floor" value="{{$student->address2}}">
-                                </div>
-                                <div class="col-2">
-                                    <label for="inputCity" class="form-label">City<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputCity" name="city" placeholder="Dhaka..." required value="{{$student->city}}">
-                                </div>
-                                <div class="col-2">
-                                    <label for="inputZip" class="form-label">Zip<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputZip" name="zip" required value="{{$student->zip}}">
-                                </div>
-                                <div class="col-2">
-                                    <label for="inputState" class="form-label">Gender<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <select id="inputState" class="form-select" name="gender" required>
-                                        <option value="Male" {{($student->gender == 'Male')?'selected':null}}>Male</option>
-                                        <option value="Female" {{($student->gender == 'Female')?'selected':null}}>Female</option>
-                                    </select>
-                                </div>
-                                <div class="col-2">
-                                    <label for="inputNationality" class="form-label">Nationality<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputNationality" name="nationality" placeholder="e.g. Bangladeshi, German, ..." required value="{{$student->nationality}}">
-                                </div>
-                                <div class="col-2">
-                                    <label for="inputBloodType" class="form-label">BloodType<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <select id="inputBloodType" class="form-select" name="blood_type" required>
-                                        <option value="A+" {{($student->blood_type == 'A+')?'selected':null}}>A+</option>
-                                        <option value="A-" {{($student->blood_type == 'A-')?'selected':null}}>A-</option>
-                                        <option value="B+" {{($student->blood_type == 'B+')?'selected':null}}>B+</option>
-                                        <option value="B-" {{($student->blood_type == 'B-')?'selected':null}}>B-</option>
-                                        <option value="O+" {{($student->blood_type == 'O+')?'selected':null}}>O+</option>
-                                        <option value="O-" {{($student->blood_type == 'O-')?'selected':null}}>O-</option>
-                                        <option value="AB+" {{($student->blood_type == 'AB+')?'selected':null}}>AB+</option>
-                                        <option value="AB-" {{($student->blood_type == 'AB-')?'selected':null}}>AB-</option>
-                                        <option value="Other" {{($student->blood_type == 'Other')?'selected':null}}>Other</option>
-                                    </select>
-                                </div>
-                                <div class="col-2">
-                                    <label for="inputReligion" class="form-label">Religion<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <select id="inputReligion" class="form-select" name="religion" required>
-                                        <option {{($student->religion == 'Islam')?'selected':null}}>Islam</option>
-                                        <option {{($student->religion == 'Hinduism')?'selected':null}}>Hinduism</option>
-                                        <option {{($student->religion == 'Christianity')?'selected':null}}>Christianity</option>
-                                        <option {{($student->religion == 'Buddhism')?'selected':null}}>Buddhism</option>
-                                        <option {{($student->religion == 'Judaism')?'selected':null}}>Judaism</option>
-                                        <option {{($student->religion == 'Other')?'selected':null}}>Other</option>
-                                    </select>
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputPhone" class="form-label">Phone<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputPhone" name="phone" placeholder="+880 01......" required value="{{$student->phone}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputIdCardNumber" class="form-label">Id Card Number<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputIdCardNumber" name="id_card_number" placeholder="e.g. 2021-03-01-02-01 (Year Semester Class Section Roll)" required value="{{$promotion_info->id_card_number}}">
-                                </div>
-                            </div>
-                            <div class="row mt-4 g-3">
-                                <h6>Parents' Information</h6>
-                                <div class="col-3">
-                                    <label for="inputFatherName" class="form-label">Father Name<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputFatherName" name="father_name" placeholder="Father Name" required value="{{$parent_info->father_name}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputFatherPhone" class="form-label">Father's Phone<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputFatherPhone" name="father_phone" placeholder="+880 01......" required value="{{$parent_info->father_phone}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputMotherName" class="form-label">Mother Name<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputMotherName" name="mother_name" placeholder="Mother Name" required value="{{$parent_info->mother_name}}">
-                                </div>
-                                <div class="col-3">
-                                    <label for="inputMotherPhone" class="form-label">Mother's Phone<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputMotherPhone" name="mother_phone" placeholder="+880 01......" required value="{{$parent_info->mother_phone}}">
-                                </div>
-                                <div class="col-4">
-                                    <label for="inputParentAddress" class="form-label">Address<sup><i class="bi bi-asterisk text-primary"></i></sup></label>
-                                    <input type="text" class="form-control" id="inputParentAddress" name="parent_address" placeholder="634 Main St" required value="{{$parent_info->parent_address}}">
+                                <div class="card-body row g-3">
+
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">First Name <sup><i class="bi bi-asterisk text-danger small"></i></sup></label>
+                                        <input type="text" class="form-control" name="first_name" value="{{$student->first_name}}" required>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Last Name <sup><i class="bi bi-asterisk text-danger small"></i></sup></label>
+                                        <input type="text" class="form-control" name="last_name" value="{{$student->last_name}}" required>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Email <sup><i class="bi bi-asterisk text-danger small"></i></sup></label>
+                                        <input type="email" class="form-control" name="email" value="{{$student->email}}" required>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Birthday <sup><i class="bi bi-asterisk text-danger small"></i></sup></label>
+                                        <input type="date" class="form-control" name="birthday" value="{{$student->birthday}}" required>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Phone <sup><i class="bi bi-asterisk text-danger small"></i></sup></label>
+                                        <input type="text" class="form-control" name="phone" value="{{$student->phone}}" required>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">ID Card Number <sup><i class="bi bi-asterisk text-danger small"></i></sup></label>
+                                        <input type="text" class="form-control" name="id_card_number" value="{{$promotion_info->id_card_number}}" required>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-6">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" class="form-control" name="address" value="{{$student->address}}" required>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6">
+                                        <label class="form-label">Address 2</label>
+                                        <input type="text" class="form-control" name="address2" value="{{$student->address2}}">
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">City</label>
+                                        <input type="text" class="form-control" name="city" value="{{$student->city}}" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Zip</label>
+                                        <input type="text" class="form-control" name="zip" value="{{$student->zip}}" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Gender</label>
+                                        <select class="form-select" name="gender" required>
+                                            <option value="Male" {{($student->gender == 'Male')?'selected':null}}>Male</option>
+                                            <option value="Female" {{($student->gender == 'Female')?'selected':null}}>Female</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">Nationality</label>
+                                        <input type="text" class="form-control" name="nationality" value="{{$student->nationality}}" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Blood Type</label>
+                                        <select class="form-select" name="blood_type" required>
+                                            <option value="A+" {{($student->blood_type == 'A+')?'selected':null}}>A+</option>
+                                            <option value="A-" {{($student->blood_type == 'A-')?'selected':null}}>A-</option>
+                                            <option value="B+" {{($student->blood_type == 'B+')?'selected':null}}>B+</option>
+                                            <option value="B-" {{($student->blood_type == 'B-')?'selected':null}}>B-</option>
+                                            <option value="O+" {{($student->blood_type == 'O+')?'selected':null}}>O+</option>
+                                            <option value="O-" {{($student->blood_type == 'O-')?'selected':null}}>O-</option>
+                                            <option value="AB+" {{($student->blood_type == 'AB+')?'selected':null}}>AB+</option>
+                                            <option value="AB-" {{($student->blood_type == 'AB-')?'selected':null}}>AB-</option>
+                                            <option value="Other" {{($student->blood_type == 'Other')?'selected':null}}>Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Religion</label>
+                                        <select class="form-select" name="religion" required>
+                                            <option {{($student->religion == 'Islam')?'selected':null}}>Islam</option>
+                                            <option {{($student->religion == 'Hinduism')?'selected':null}}>Hinduism</option>
+                                            <option {{($student->religion == 'Christianity')?'selected':null}}>Christianity</option>
+                                            <option {{($student->religion == 'Buddhism')?'selected':null}}>Buddhism</option>
+                                            <option {{($student->religion == 'Judaism')?'selected':null}}>Judaism</option>
+                                            <option {{($student->religion == 'Other')?'selected':null}}>Other</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="row mt-4">
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-person-check"></i> Update</button>
+
+                            {{-- Parents Information --}}
+                            <div class="card shadow-sm border-0 rounded-3 mb-4">
+                                <div class="card-header bg-light fw-bold">
+                                    <i class="bi bi-people-fill me-2"></i> Parents' Information
                                 </div>
+                                <div class="card-body row g-3">
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Father Name</label>
+                                        <input type="text" class="form-control" name="father_name" value="{{$parent_info->father_name}}" required>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Father's Phone</label>
+                                        <input type="text" class="form-control" name="father_phone" value="{{$parent_info->father_phone}}" required>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Guardian Name</label>
+                                        <input type="text" class="form-control" name="mother_name" value="{{$parent_info->mother_name}}" required>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4">
+                                        <label class="form-label">Guardian's Phone</label>
+                                        <input type="text" class="form-control" name="mother_phone" value="{{$parent_info->mother_phone}}" required>
+                                    </div>
+                                    <div class="col-8">
+                                        <label class="form-label">Parents' Address</label>
+                                        <input type="text" class="form-control" name="parent_address" value="{{$parent_info->parent_address}}" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Submit --}}
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                    <i class="bi bi-person-check me-2"></i> Update Student
+                                </button>
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
-@include('components.photos.photo-input')
+
+    @include('components.photos.photo-input')
+
 @endsection

@@ -141,7 +141,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/promotions/index', [PromotionController::class, 'index'])->name('promotions.index');
     Route::get('/promotions/promote', [PromotionController::class, 'create'])->name('promotions.create');
     Route::post('/promotions/promote', [PromotionController::class, 'store'])->name('promotions.store');
-
+    Route::get('/get-sections-by-class', [PromotionController::class, 'getSectionsByClass'])
+        ->name('get.sections.courses.by.classId');
     // Academic settings
     Route::get('/academics/settings', [AcademicSettingController::class, 'index']);
 

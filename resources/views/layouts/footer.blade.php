@@ -1,5 +1,5 @@
 {{-- resources/views/layouts/footer.blade.php --}}
-<footer class="pt-4 pb-3 mt-auto" style="background-color: #f8b739;">
+<footer class="sticky-bottom" style="background-color: #f8b739;">
     <div class="container">
         <div class="row gy-3 align-items-center">
 
@@ -11,8 +11,7 @@
             </div>
 
             {{-- Social Media --}}
-            <div class="col-md-4 text-center">
-                <h6 class="fw-bold mb-3 text-dark">Connect With Us</h6>
+            <div class="col-md-4 text-right">
                 <div class="d-flex justify-content-center gap-3">
                     <a href="#" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
                     <a href="#" class="text-dark fs-5"><i class="bi bi-twitter"></i></a>
@@ -21,8 +20,6 @@
                 </div>
             </div>
 
-            {{-- Empty Column (for balance) --}}
-            <div class="col-md-4"></div>
 
         </div>
 

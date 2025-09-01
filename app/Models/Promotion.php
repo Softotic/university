@@ -20,6 +20,7 @@ class Promotion extends Model
         'student_id',
         'class_id',
         'section_id',
+        'semester_id',
         'session_id',
         'id_card_number',
     ];
@@ -44,5 +45,10 @@ class Promotion extends Model
      */
     public function section() {
         return $this->belongsTo(Section::class, 'section_id');
+    }
+
+     public function semester()
+    {
+        return $this->belongsTo(Semester::class, 'semester_id');
     }
 }

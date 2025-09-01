@@ -1,205 +1,217 @@
-{{-- resources/views/layouts/sidebar.blade.php --}}
+
 @auth
-<style>
-    /* General styling */
-    #sidebar ul li {
-        border-bottom: none !important;
-        margin-bottom: 5px;
-    }
+    <nav class="sidebar st" >
+        <div class="menu_content">
+            <ul class="menu_items">
 
-    #sidebar ul li a {
-        text-decoration: none !important;
-        border: none !important;
-        display: flex;
-        align-items: center;
-        gap: 6px; /* small natural spacing between icon and text */
-    }
-
-    /* Rotate chevron when submenu is open */
-    a[aria-expanded="true"] .chevron {
-        transform: rotate(180deg);
-    }
-
-    .chevron {
-        transition: transform 0.3s ease;
-        margin-left: auto; /* keep chevron aligned to the right */
-    }
-
-    /* Active styling */
-    #sidebar ul li.active > a {
-        color: #f8b739 !important;
-        border-radius: 5px;
-        font-weight: 600;
-    }
-
-    #sidebar ul li ul li.active > a {
-        font-weight: bold;
-        color: #f8b739 !important;
-    }
-</style>
-
-<nav id="sidebar">
-    <div class="p-4 pt-5">
-        {{-- Logo --}}
-        {{-- <a href="#" class="img logo rounded-circle mb-5"
-           style="background-image: url({{ asset('nav/images/logo.jpg') }});"></a> --}}
-
-        <ul class="list-unstyled components mb-5">
-
-            {{-- Dashboard --}}
-            <li class="{{ request()->is('home') ? 'active' : '' }}">
-                <a href="{{ url('home') }}"><i class="bi bi-grid"></i> Dashboard</a>
-            </li>
-
-            {{-- Classes --}}
-            @can('view classes')
-                @php
-                    if (session()->has('browse_session_id')) {
-                        $classCount = \App\Models\SchoolClass::where('session_id', session('browse_session_id'))->count();
-                    } else {
-                        $latest_session = \App\Models\SchoolSession::latest()->first();
-                        $classCount = $latest_session
-                            ? \App\Models\SchoolClass::where('session_id', $latest_session->id)->count()
-                            : 0;
-                    }
-                @endphp
-                <li class="{{ request()->is('classes') ? 'active' : '' }}">
-                    <a href="{{ url('classes') }}">
-                        <i class="bi bi-diagram-3"></i> Classes
-                        <span class="badge bg-light text-dark ms-2">{{ $classCount }}</span>
+                {{-- Dashboard --}}
+                <li class="item {{ request()->is('home') ? 'active' : '' }}">
+                    <a href="{{ url('home') }}" class="nav_link">
+                        <span class="navlink_icon"><i class="bx bx-grid-alt"></i></span>
+                        <span class="navlink">Dashboard</span>
                     </a>
                 </li>
-            @endcan
 
-            {{-- Students --}}
-            @if(Auth::user()->role != "student")
-                <li class="{{ request()->is('students*') ? 'active' : '' }}">
-                    <a href="#studentsSubmenu" data-bs-toggle="collapse" aria-expanded="{{ request()->is('students*') ? 'true' : 'false' }}">
-                        <i class="bi bi-person-lines-fill"></i> Students
-                        <i class="bi bi-chevron-down chevron"></i>
-                    </a>
-                    <ul class="collapse list-unstyled {{ request()->is('students*') ? 'show' : '' }}" id="studentsSubmenu">
-                        <li class="{{ request()->routeIs('student.list.show') ? 'active' : '' }}">
-                            <a href="{{ route('student.list.show') }}">View Students</a>
-                        </li>
-                        @if (!session()->has('browse_session_id') && Auth::user()->role == "admin")
-                            <li class="{{ request()->routeIs('student.create.show') ? 'active' : '' }}">
-                                <a href="{{ route('student.create.show') }}">Add Student</a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
-            @endif
+                {{-- Classes --}}
+                @can('view classes')
+                    @php
+                        if (session()->has('browse_session_id')) {
+                            $classCount = \App\Models\SchoolClass::where('session_id', session('browse_session_id'))->count();
+                        } else {
+                            $latest_session = \App\Models\SchoolSession::latest()->first();
+                            $classCount = $latest_session
+                                ? \App\Models\SchoolClass::where('session_id', $latest_session->id)->count()
+                                : 0;
+                        }
+                    @endphp
+                    <li class="item {{ request()->is('classes') ? 'active' : '' }}">
+                        <a href="{{ url('classes') }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-chalkboard"></i></span>
+                            <span class="navlink">Classes</span>
+                            <span class="badge bg-light text-dark ms-2">{{ $classCount }}</span>
+                        </a>
+                    </li>
+                @endcan
 
-            {{-- Teachers --}}
-            @if(Auth::user()->role != "student")
-                <li class="{{ request()->is('teachers*') ? 'active' : '' }}">
-                    <a href="#teachersSubmenu" data-bs-toggle="collapse" aria-expanded="{{ request()->is('teachers*') ? 'true' : 'false' }}">
-                        <i class="bi bi-person-badge-fill"></i> Teachers
-                        <i class="bi bi-chevron-down chevron"></i>
-                    </a>
-                    <ul class="collapse list-unstyled {{ request()->is('teachers*') ? 'show' : '' }}" id="teachersSubmenu">
-                        <li class="{{ request()->routeIs('teacher.list.show') ? 'active' : '' }}">
-                            <a href="{{ route('teacher.list.show') }}">View Teachers</a>
-                        </li>
-                        @if (!session()->has('browse_session_id') && Auth::user()->role == "admin")
-                            <li class="{{ request()->routeIs('teacher.create.show') ? 'active' : '' }}">
-                                <a href="{{ route('teacher.create.show') }}">Add Teacher</a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
-            @endif
+                {{-- Students --}}
+                @if(Auth::user()->role != "student")
+                    <li class="item">
+                        <div class="nav_link submenu_item {{ request()->is('students*') ? 'active' : '' }}">
+                            <span class="navlink_icon"><i class="bx bx-user"></i></span>
+                            <span class="navlink">Students</span>
+                            <i class="bx bx-chevron-right arrow-left"></i>
+                        </div>
+                        <ul class="menu_items submenu {{ request()->is('students*') ? 'show' : '' }}">
+                            <a href="{{ route('student.list.show') }}" class="nav_link sublink">View Students</a>
+                            @if (!session()->has('browse_session_id') && Auth::user()->role == "admin")
+                                <a href="{{ route('student.create.show') }}" class="nav_link sublink">Add Student</a>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
 
-            {{-- Teacher: My Courses --}}
-            @if(Auth::user()->role == "teacher")
-                <li class="{{ (request()->is('courses/teacher*') || request()->is('courses/assignments*')) ? 'active' : '' }}">
-                    <a href="{{ route('course.teacher.list.show', ['teacher_id' => Auth::user()->id]) }}">
-                        <i class="bi bi-journal-medical"></i> My Courses
-                    </a>
-                </li>
-            @endif
+                {{-- Teachers --}}
+                @if(Auth::user()->role != "student")
+                    <li class="item">
+                        <div class="nav_link submenu_item {{ request()->is('teachers*') ? 'active' : '' }}">
+                            <span class="navlink_icon"><i class="bx bx-user-voice"></i></span>
+                            <span class="navlink">Teachers</span>
+                            <i class="bx bx-chevron-right arrow-left"></i>
+                        </div>
+                        <ul class="menu_items submenu {{ request()->is('teachers*') ? 'show' : '' }}">
+                            <a href="{{ route('teacher.list.show') }}" class="nav_link sublink">View Teachers</a>
+                            @if (!session()->has('browse_session_id') && Auth::user()->role == "admin")
+                                <a href="{{ route('teacher.create.show') }}" class="nav_link sublink">Add Teacher</a>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
 
-            {{-- Student Menus --}}
-            @if(Auth::user()->role == "student")
-                <li class="{{ request()->routeIs('student.attendance.show') ? 'active' : '' }}">
-                    <a href="{{ route('student.attendance.show', ['id' => Auth::user()->id]) }}">
-                        <i class="bi bi-calendar2-week"></i> Attendance
-                    </a>
-                </li>
-                <li class="{{ request()->routeIs('course.student.list.show') ? 'active' : '' }}">
-                    <a href="{{ route('course.student.list.show', ['student_id' => Auth::user()->id]) }}">
-                        <i class="bi bi-journal-medical"></i> Courses
-                    </a>
-                </li>
-                @php
-                    if (session()->has('browse_session_id')) {
-                        $class_info = \App\Models\Promotion::where('session_id', session('browse_session_id'))->where('student_id', Auth::user()->id)->first();
-                    } else {
-                        $latest_session = \App\Models\SchoolSession::latest()->first();
-                        $class_info = $latest_session
-                            ? \App\Models\Promotion::where('session_id', $latest_session->id)->where('student_id', Auth::user()->id)->first()
-                            : null;
-                    }
-                @endphp
-                @if($class_info)
-                    <li>
-                        <a href="{{ route('section.routine.show', ['class_id' => $class_info->class_id, 'section_id' => $class_info->section_id]) }}">
-                            <i class="bi bi-calendar4-range"></i> Routine
+                {{-- Teacher: My Courses --}}
+                @if(Auth::user()->role == "teacher")
+                    <li class="item {{ (request()->is('courses/teacher*') || request()->is('courses/assignments*')) ? 'active' : '' }}">
+                        <a href="{{ route('course.teacher.list.show', ['teacher_id' => Auth::user()->id]) }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-book-open"></i></span>
+                            <span class="navlink">My Courses</span>
                         </a>
                     </li>
                 @endif
-            @endif
 
-            {{-- Exams / Grades --}}
-            @if(Auth::user()->role != "student")
-                <li class="{{ request()->is('exams*') ? 'active' : '' }}">
-                    <a href="#examsSubmenu" data-bs-toggle="collapse" aria-expanded="{{ request()->is('exams*') ? 'true' : 'false' }}">
-                        <i class="bi bi-file-text"></i> Exams / Grades
-                        <i class="bi bi-chevron-down chevron"></i>
-                    </a>
-                    <ul class="collapse list-unstyled {{ request()->is('exams*') ? 'show' : '' }}" id="examsSubmenu">
-                        <li class="{{ request()->routeIs('exam.list.show') ? 'active' : '' }}">
-                            <a href="{{ route('exam.list.show') }}">View Exams</a>
-                        </li>
-                        @if (Auth::user()->role == "admin" || Auth::user()->role == "teacher")
-                            <li class="{{ request()->routeIs('exam.create.show') ? 'active' : '' }}">
-                                <a href="{{ route('exam.create.show') }}">Create Exams</a>
-                            </li>
-                        @endif
-                        @if (Auth::user()->role == "admin")
-                            <li class="{{ request()->routeIs('exam.grade.system.create') ? 'active' : '' }}">
-                                <a href="{{ route('exam.grade.system.create') }}">Add Grade Systems</a>
-                            </li>
-                        @endif
-                        <li class="{{ request()->routeIs('exam.grade.system.index') ? 'active' : '' }}">
-                            <a href="{{ route('exam.grade.system.index') }}">View Grade Systems</a>
-                        </li>
-                    </ul>
-                </li>
-            @endif
+                {{-- Student Menus --}}
+                @if(Auth::user()->role == "student")
+                    <li class="item {{ request()->routeIs('student.attendance.show') ? 'active' : '' }}">
+                        <a href="{{ route('student.attendance.show', ['id' => Auth::user()->id]) }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-calendar"></i></span>
+                            <span class="navlink">Attendance</span>
+                        </a>
+                    </li>
 
-            {{-- Admin-only --}}
-            @if(Auth::user()->role == "admin")
-                <li><a href="{{ route('notice.create') }}"><i class="bi bi-megaphone"></i> Notice</a></li>
-                <li><a href="{{ route('events.show') }}"><i class="bi bi-calendar-event"></i> Event</a></li>
-                <li><a href="{{ route('class.syllabus.create') }}"><i class="bi bi-journal-text"></i> Syllabus</a></li>
-                <li><a href="{{ route('section.routine.create') }}"><i class="bi bi-calendar4-range"></i> Routine</a></li>
-                <li><a href="{{ url('academics/settings') }}"><i class="bi bi-tools"></i> Academic</a></li>
-                @if (!session()->has('browse_session_id'))
-                    <li><a href="{{ url('promotions/index') }}"><i class="bi bi-sort-numeric-up-alt"></i> Promotion</a></li>
+                    <li class="item {{ request()->routeIs('course.student.list.show') ? 'active' : '' }}">
+                        <a href="{{ route('course.student.list.show', ['student_id' => Auth::user()->id]) }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-book-open"></i></span>
+                            <span class="navlink">Courses</span>
+                        </a>
+                    </li>
+
+                    @php
+                        if (session()->has('browse_session_id')) {
+                            $class_info = \App\Models\Promotion::where('session_id', session('browse_session_id'))
+                                ->where('student_id', Auth::user()->id)
+                                ->first();
+                        } else {
+                            $latest_session = \App\Models\SchoolSession::latest()->first();
+                            $class_info = $latest_session
+                                ? \App\Models\Promotion::where('session_id', $latest_session->id)
+                                    ->where('student_id', Auth::user()->id)
+                                    ->first()
+                                : null;
+                        }
+                    @endphp
+                    @if($class_info)
+                        <li class="item">
+                            <a href="{{ route('section.routine.show', ['class_id' => $class_info->class_id, 'section_id' => $class_info->section_id]) }}" class="nav_link">
+                                <span class="navlink_icon"><i class="bx bx-calendar-event"></i></span>
+                                <span class="navlink">Routine</span>
+                            </a>
+                        </li>
+                    @endif
                 @endif
-                <li><a href="#" class="disabled"><i class="bi bi-person-lines-fill"></i> Staff</a></li>
-                <li><a href="#" class="disabled"><i class="bi bi-journals"></i> Library</a></li>
-            @endif
 
-            {{-- Payment --}}
-            <li><a href="#" class="disabled"><i class="bi bi-currency-exchange"></i> Payment</a></li>
-        </ul>
-    </div>
-</nav>
+                {{-- Exams --}}
+                @if(Auth::user()->role != "student")
+                    <li class="item">
+                        <div class="nav_link submenu_item {{ request()->is('exams*') ? 'active' : '' }}">
+                            <span class="navlink_icon"><i class="bx bx-file"></i></span>
+                            <span class="navlink">Exams / Grades</span>
+                            <i class="bx bx-chevron-right arrow-left"></i>
+                        </div>
+                        <ul class="menu_items submenu {{ request()->is('exams*') ? 'show' : '' }}">
+                            <a href="{{ route('exam.list.show') }}" class="nav_link sublink">View Exams</a>
+                            @if (Auth::user()->role == "admin" || Auth::user()->role == "teacher")
+                                <a href="{{ route('exam.create.show') }}" class="nav_link sublink">Create Exams</a>
+                            @endif
+                            @if (Auth::user()->role == "admin")
+                                <a href="{{ route('exam.grade.system.create') }}" class="nav_link sublink">Add Grade Systems</a>
+                            @endif
+                            <a href="{{ route('exam.grade.system.index') }}" class="nav_link sublink">View Grade Systems</a>
+                        </ul>
+                    </li>
+                @endif
 
-{{-- ✅ Remove Bootstrap 4 JS to avoid conflict --}}
-<script src="{{ asset('nav/js/jquery.min.js') }}"></script>
-<script src="{{ asset('nav/js/main.js') }}"></script>
+                {{-- Admin-only --}}
+                @if(Auth::user()->role == "admin")
+                    <li class="item">
+                        <a href="{{ route('notice.create') }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-news"></i></span>
+                            <span class="navlink">Notice</span>
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="{{ route('events.show') }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-calendar-check"></i></span>
+                            <span class="navlink">Event</span>
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="{{ route('class.syllabus.create') }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-book-content"></i></span>
+                            <span class="navlink">Syllabus</span>
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="{{ route('section.routine.create') }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-calendar-event"></i></span>
+                            <span class="navlink">Routine</span>
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="{{ url('academics/settings') }}" class="nav_link">
+                            <span class="navlink_icon"><i class="bx bx-cog"></i></span>
+                            <span class="navlink">Academic</span>
+                        </a>
+                    </li>
+                    @if (!session()->has('browse_session_id'))
+                        <li class="item">
+                            <a href="{{ url('promotions/index') }}" class="nav_link">
+                                <span class="navlink_icon"><i class="bx bx-transfer"></i></span>
+                                <span class="navlink">Promotion</span>
+                            </a>
+                        </li>
+                    @endif
+                    <li class="item">
+                        <a href="#" class="nav_link disabled">
+                            <span class="navlink_icon"><i class="bx bx-group"></i></span>
+                            <span class="navlink">Staff</span>
+                        </a>
+                    </li>
+                    <li class="item">
+                        <a href="#" class="nav_link disabled">
+                            <span class="navlink_icon"><i class="bx bx-library"></i></span>
+                            <span class="navlink">Library</span>
+                        </a>
+                    </li>
+                @endif
+
+                {{-- Payment --}}
+                <li class="item">
+                    <a href="#" class="nav_link disabled">
+                        <span class="navlink_icon"><i class="bx bx-dollar"></i></span>
+                        <span class="navlink">Payment</span>
+                    </a>
+                </li>
+            </ul>
+
+            {{-- Sidebar toggle --}}
+            <div class="bottom_content">
+                <div class="bottom expand_sidebar">
+                    <span>Expand</span>
+                    <i class="bx bx-log-in"></i>
+                </div>
+                <div class="bottom collapse_sidebar">
+                    <span>Collapse</span>
+                    <i class="bx bx-log-out"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
 @endauth
